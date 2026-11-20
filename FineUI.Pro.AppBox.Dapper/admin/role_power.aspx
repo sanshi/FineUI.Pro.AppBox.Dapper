@@ -94,14 +94,12 @@
         var menuSelectRows = '<%= menuSelectRows.ClientID %>';
         var menuUnselectRows = '<%= menuUnselectRows.ClientID %>';
 
-
-
         // 权限列表保留原始数据，在浏览器生成勾选项；名称和标题编码后再放入 HTML。
         function renderPowers(value, params) {
             // Pro 的通用列把数组保存为 JSON 字符串，例如 [{"id":1,"title":"浏览角色","selected":true}]。
             var powers = typeof value === 'string' ? JSON.parse(value) : value;
             var html = ['<ul class="powers">'];
-            $.each(powers, function(index, power) {
+            (powers || []).forEach(function(power, index) {
                 var powerId = parseInt(power.id, 10);
                 var inputId = grid2ID + '_power_' + powerId;
                 var checked = power.selected ? ' checked="checked"' : '';
@@ -131,13 +129,11 @@
                 selectedRowSelector = '.f-grid-row-selected',
                 selectedRowCheckboxSelector = selectedRowSelector + ' ' + checkboxSelector;
 
-
             F(grid2ID).on('beforerowcontextmenu', function(event, rowId, rowIndex) {
                 F(menuID).show();
                 // 返回 false 后，Grid 会调用 event.preventDefault()，阻止浏览器默认右键菜单，只显示上面的自定义菜单。
                 return false;
             });
-
 
             function selectCheckbox(checked) {
                 var selectedRows = gridEl.find(selectedRowSelector);
@@ -155,7 +151,6 @@
             F(menuUnselectRows).on('click', function() {
                 selectCheckbox(false);
             });
-
 
             F(btnSelectAll).on('click', function() {
                 selectCheckbox(true);

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="title_user_addnew.aspx.cs"
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="title_user_addnew.aspx.cs"
     Inherits="FineUI.Pro.AppBox.Dapper.admin.title_user_addnew" %>
 
 <!DOCTYPE html>
@@ -83,7 +83,7 @@
                 labSelectedUsers.setText('尚未选中任何用户');
             } else {
                 var result = [];
-                $.each(selectedRowIds, function(index, item) {
+                (selectedRowIds || []).forEach(function(item, index) {
                     var rowId = item,
                         rowData = cachedRows[rowId];
 
@@ -98,7 +98,7 @@
 
         // 缓存当前页选中行的数据
         function cacheCurrentPage() {
-            $.each(F(Grid1ClientID).getSelectedRows(true), function(index, item) {
+            (F(Grid1ClientID).getSelectedRows(true) || []).forEach(function(item, index) {
                 var rowId = item.id;
                 if (!cachedRows[rowId]) {
                     cachedRows[rowId] = item;
