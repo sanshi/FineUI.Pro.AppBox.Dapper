@@ -84,6 +84,7 @@ namespace FineUI.Pro.AppBox.Dapper.admin
             Menu item = new Menu();
             item.Name = tbxName.Text.Trim();
             item.NavigateUrl = tbxUrl.Text.Trim();
+            item.ImageUrl = tbxIcon.Text;
             item.SortIndex = Convert.ToInt32(tbxSortIndex.Text.Trim());
             item.Remark = tbxRemark.Text.Trim();
 

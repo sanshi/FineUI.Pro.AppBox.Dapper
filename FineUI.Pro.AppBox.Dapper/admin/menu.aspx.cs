@@ -65,7 +65,12 @@ namespace FineUI.Pro.AppBox.Dapper.admin
 
         private void BindGrid()
         {
-            Grid1.DataSource = DB.Query<Menu>("SELECT * FROM Menus ORDER BY SortIndex ASC");
+            // 没有设置浏览权限的菜单也需要出现在列表中，例如“系统管理”。
+            Grid1.DataSource = DB.Query<Menu>(@"
+                SELECT menus.*, powers.Name AS ViewPowerName
+                FROM menus
+                LEFT JOIN powers ON menus.ViewPowerID = powers.ID
+                ORDER BY menus.SortIndex ASC");
             Grid1.DataBind();
         }
 
