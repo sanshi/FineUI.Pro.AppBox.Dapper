@@ -53,12 +53,15 @@
                     <Items>
                         <f:Grid ID="Grid2" runat="server" ShowBorder="true" ShowBorderShadow="true" ShowHeader="false" EnableMultiSelect="true"
                             EnableCheckBoxSelect="false" AllowSorting="true" OnSort="Grid2_Sort" SortField="GroupName" SortDirection="DESC" AllowPaging="false">
+                            <Listeners>
+                                <f:Listener Event="beforerowcontextmenu" Handler="onGrid2ContextMenu" />
+                            </Listeners>
                             <Toolbars>
                                 <f:Toolbar ID="Toolbar1" runat="server">
                                     <Items>
-                                        <f:Button ID="btnSelectAll" runat="server" Text="全选">
+                                        <f:Button ID="btnSelectAll" runat="server" Text="全选" ClickHandler="onSelectAllClick">
                                         </f:Button>
-                                        <f:Button ID="btnUnSelectAll" runat="server" Text="反选">
+                                        <f:Button ID="btnUnSelectAll" runat="server" Text="反选" ClickHandler="onUnselectAllClick">
                                         </f:Button>
                                         <f:ToolbarSeparator runat="server"></f:ToolbarSeparator>
                                         <f:Button ID="btnGroupUpdate" ButtonColor="Primary" Icon="GroupEdit" runat="server" Text="更新当前角色的权限"
@@ -79,20 +82,16 @@
             </Regions>
         </f:RegionPanel>
         <f:Menu ID="Menu2" runat="server">
-            <f:MenuButton ID="menuSelectRows" runat="server" Text="全选行">
+            <f:MenuButton ID="menuSelectRows" runat="server" Text="全选行" ClickHandler="onSelectAllClick">
             </f:MenuButton>
-            <f:MenuButton ID="menuUnselectRows" runat="server" Text="取消行">
+            <f:MenuButton ID="menuUnselectRows" runat="server" Text="取消行" ClickHandler="onUnselectAllClick">
             </f:MenuButton>
         </f:Menu>
     </form>
     <script>
         var grid2ID = '<%= Grid2.ClientID %>';
-        var btnSelectAll = '<%= btnSelectAll.ClientID %>';
-        var btnUnSelectAll = '<%= btnUnSelectAll.ClientID %>';
 
         var menuID = '<%= Menu2.ClientID %>';
-        var menuSelectRows = '<%= menuSelectRows.ClientID %>';
-        var menuUnselectRows = '<%= menuUnselectRows.ClientID %>';
 
         // 权限列表保留原始数据，在浏览器生成勾选项；名称和标题编码后再放入 HTML。
         function renderPowers(value, params) {
@@ -122,44 +121,27 @@
             });
         }
 
-        F.ready(function() {
-            var grid = F(grid2ID),
-                gridEl = grid.el; //$(grid.el.dom);
-            var checkboxSelector = '.powers input[type=checkbox]',
-                selectedRowSelector = '.f-grid-row-selected',
-                selectedRowCheckboxSelector = selectedRowSelector + ' ' + checkboxSelector;
+        function onGrid2ContextMenu(event, rowId, rowIndex) {
+            F(menuID).show();
+            // 返回 false 后，Grid 会取消浏览器默认右键菜单。
+            return false;
+        }
 
-            F(grid2ID).on('beforerowcontextmenu', function(event, rowId, rowIndex) {
-                F(menuID).show();
-                // 返回 false 后，Grid 会调用 event.preventDefault()，阻止浏览器默认右键菜单，只显示上面的自定义菜单。
-                return false;
-            });
+        // 已选中分组时只处理这些分组的权限复选框，未选中分组时处理整张权限表。
+        function selectPowerCheckboxes(checked) {
+            const gridEl = F(grid2ID).el;
+            const selectedRows = gridEl.find('.f-grid-row-selected');
+            const targetRows = selectedRows.length ? selectedRows : gridEl;
+            targetRows.find('.powers input[type=checkbox]').prop('checked', checked);
+        }
 
-            function selectCheckbox(checked) {
-                var selectedRows = gridEl.find(selectedRowSelector);
-                if (selectedRows.length) {
-                    gridEl.find(selectedRowCheckboxSelector).prop('checked', checked);
-                } else {
-                    gridEl.find(checkboxSelector).prop('checked', checked);
-                }
-            }
+        function onSelectAllClick(event) {
+            selectPowerCheckboxes(true);
+        }
 
-            F(menuSelectRows).on('click', function() {
-                selectCheckbox(true);
-            });
-
-            F(menuUnselectRows).on('click', function() {
-                selectCheckbox(false);
-            });
-
-            F(btnSelectAll).on('click', function() {
-                selectCheckbox(true);
-            });
-            F(btnUnSelectAll).on('click', function() {
-                selectCheckbox(false);
-            });
-
-        });
+        function onUnselectAllClick(event) {
+            selectPowerCheckboxes(false);
+        }
 
     </script>
 </body>

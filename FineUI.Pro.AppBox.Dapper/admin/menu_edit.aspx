@@ -44,8 +44,14 @@
                         <f:TextBox ID="tbxUrl" runat="server" Label="链接">
                         </f:TextBox>
                         <f:TextBox ID="tbxIcon" runat="server" Label="图标">
+                            <Listeners>
+                                <f:Listener Event="change" Handler="onImageUrlChange" />
+                            </Listeners>
                         </f:TextBox>
                         <f:RadioButtonList ID="iconList" ColumnNumber="4" ShowEmptyLabel="true" runat="server">
+                            <Listeners>
+                                <f:Listener Event="change" Handler="onIconListChange" />
+                            </Listeners>
                         </f:RadioButtonList>
                         <f:TextArea ID="tbxRemark" runat="server" Label="备注">
                         </f:TextArea>
@@ -55,18 +61,17 @@
         </f:Panel>
     </form>
     <script type="text/javascript">
-        F.ready(function() {
-            var iconList = F('<%= iconList.ClientID %>');
-            var tbxIcon = F('<%= tbxIcon.ClientID %>');
+        const iconListClientID = '<%= iconList.ClientID %>';
+        const imageUrlClientID = '<%= tbxIcon.ClientID %>';
 
-            iconList.on('change', function() {
-                tbxIcon.setValue(iconList.getValue());
-            });
+        // 选择预设图标时更新地址，手工输入预设地址时也同步单选列表。
+        function onIconListChange(event) {
+            F(imageUrlClientID).setValue(this.getValue());
+        }
 
-            tbxIcon.on('change', function() {
-                iconList.setValue(tbxIcon.getValue());
-            });
-        });
+        function onImageUrlChange(event) {
+            F(iconListClientID).setValue(this.getValue());
+        }
 
     </script>
 </body>
