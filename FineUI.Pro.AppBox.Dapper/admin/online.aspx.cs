@@ -69,11 +69,13 @@ namespace FineUI.Pro.AppBox.Dapper.admin
             q.AddParameter("TwoHoursBefore", twoHoursBefore);
 
 
-            // 获取总记录数（在添加条件之后，排序和分页之前）
+            // 例如搜索 admin 时，统计总数和读取当前页都要通过 Users.Name 筛选同一批在线记录。
+            const string onlineSource = "Onlines INNER JOIN Users ON Users.ID = Onlines.UserID";
+            q.FromSql = onlineSource;
             Grid1.RecordCount = q.Count();
 
-            // 排列和数据库分页
-            q.FromSql = "SELECT Onlines.*, Users.Name UserName, Users.ChineseName UserChineseName FROM Onlines INNER JOIN Users ON Users.ID = Onlines.UserID";
+            // 读取表格需要的用户名和中文名，然后排序和分页。
+            q.FromSql = "SELECT Onlines.*, Users.Name AS UserName, Users.ChineseName AS UserChineseName FROM " + onlineSource;
             
             Grid1.DataSource = q.SortAndPage(Grid1);
             Grid1.DataBind();

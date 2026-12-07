@@ -71,8 +71,6 @@ namespace FineUI.Pro.AppBox.Dapper.admin
             Grid1.DataBind();
         }
 
-        private Dictionary<string, bool> _currentRolePowers = new Dictionary<string, bool>();
-
         private void BindGrid2()
         {
             // 左侧表格选中的行
@@ -86,18 +84,10 @@ namespace FineUI.Pro.AppBox.Dapper.admin
 
             var roleID = Convert.ToInt32(Grid1.SelectedRowID);
 
-            // 当前选中角色拥有的权限列表
-            _currentRolePowers.Clear();
-
-            var powerNames = DB.Query<string>("SELECT Name FROM Powers INNER JOIN RolePowers ON Powers.ID = RolePowers.PowerID WHERE RolePowers.RoleID = @RoleID", new { RoleID = roleID });
-
-            foreach (var power in powerNames)
-            {
-                if (!_currentRolePowers.ContainsKey(power))
-                {
-                    _currentRolePowers.Add(power, true);
-                }
-            }
+            // 按权限编号回显，同名的两条权限可以各自勾选。
+            var assignedPowerIDs = new HashSet<int>(DB.Query<int>(
+                "SELECT PowerID FROM RolePowers WHERE RoleID = @RoleID",
+                new { RoleID = roleID }));
 
             var sql = "SELECT * FROM Powers";
             if (Grid2.SortField == "GroupName")
@@ -124,7 +114,7 @@ namespace FineUI.Pro.AppBox.Dapper.admin
             var powerData = powerList.Select(u => new
             {
                 GroupName = u,
-                Powers = GetPowerData(powerDictionary[u])
+                Powers = GetPowerData(powerDictionary[u], assignedPowerIDs)
             });
 
             Grid2.DataSource = powerData;
@@ -159,7 +149,7 @@ namespace FineUI.Pro.AppBox.Dapper.admin
         #region Grid2 Events
 
         // 同时绑定权限内容和当前角色的勾选状态，排序或切换角色后仍显示数据库中的授权结果。
-        private JArray GetPowerData(IEnumerable<Power> powers)
+        private static JArray GetPowerData(IEnumerable<Power> powers, HashSet<int> assignedPowerIDs)
         {
             JArray result = new JArray();
             foreach (Power power in powers)
@@ -169,7 +159,7 @@ namespace FineUI.Pro.AppBox.Dapper.admin
                     { "id", power.ID },
                     { "name", power.Name },
                     { "title", power.Title },
-                    { "selected", _currentRolePowers.ContainsKey(power.Name) }
+                    { "selected", assignedPowerIDs.Contains(power.ID) }
                 });
             }
             return result;

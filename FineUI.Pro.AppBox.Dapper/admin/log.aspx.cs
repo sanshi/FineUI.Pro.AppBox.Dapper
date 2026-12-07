@@ -75,7 +75,7 @@ namespace FineUI.Pro.AppBox.Dapper.admin
         private void BindGrid()
         {
             // 查询条件
-            var q = new QueryableBuilder<User>();
+            var q = new QueryableBuilder<Log>();
             
 
             string searchText = ttbSearchMessage.Text.Trim();

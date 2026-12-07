@@ -43,7 +43,7 @@
                     </Rows>
                 </f:Form>
                 <f:Grid ID="Grid1" runat="server" BoxFlex="1" ShowBorder="true" ShowBorderShadow="true" ShowHeader="false" EnableCheckBoxSelect="true"
-                    DataKeyNames="Logid" DataIDField="Logid" AllowSorting="true" OnSort="Grid1_Sort" SortField="DatetimeX" SortDirection="DESC"
+                    DataKeyNames="ID" DataIDField="ID" AllowSorting="true" OnSort="Grid1_Sort" SortField="LogTime" SortDirection="DESC"
                     AllowPaging="true" IsDatabasePaging="true" OnPageIndexChange="Grid1_PageIndexChange" OnRowCommand="Grid1_RowCommand">
                     <Toolbars>
                         <f:Toolbar ID="Toolbar1" runat="server">
@@ -64,16 +64,16 @@
                     </PageItems>
                     <Columns>
                         <f:RowNumberField />
-                        <f:RenderField DataField="DatetimeX" SortField="DatetimeX" Width="120px" HeaderText="时间" FieldType="Date" Renderer="Date"
+                        <f:RenderField DataField="LogTime" SortField="LogTime" Width="120px" HeaderText="时间" FieldType="Date" Renderer="Date"
                             RendererArgument="yyyy-MM-dd HH:mm" />
-                        <f:RenderField DataField="LogLevel" SortField="LogLevel" Width="50px" HeaderText="级别" />
+                        <f:RenderField DataField="Level" SortField="Level" Width="50px" HeaderText="级别" />
                         <f:RenderField DataField="Logger" SortField="Logger" Width="100px" HeaderText="源" />
                         <f:RenderField DataField="Message" ExpandUnusedSpace="true" HeaderText="错误信息" />
                         <f:RenderField DataField="Exception" Width="200px" HeaderText="异常信息" />
                         <f:RenderField Width="50px">
                             <Commands>
                                 <f:Command CommandName="View" Icon="Information" ToolTip="查看详细信息" WindowTitle="查看详细信息" WindowID="Window1"
-                                    WindowIFrameUrlFields="Logid" WindowIFrameUrlFormatString="~/admin/log_view.aspx?id={0}" />
+                                    WindowIFrameUrlFields="ID" WindowIFrameUrlFormatString="~/admin/log_view.aspx?id={0}" />
                             </Commands>
                         </f:RenderField>
                         <f:RenderField ColumnID="deleteField" Width="50px">
