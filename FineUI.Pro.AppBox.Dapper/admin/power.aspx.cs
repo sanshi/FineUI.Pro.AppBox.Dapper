@@ -73,7 +73,7 @@ namespace FineUI.Pro.AppBox.Dapper.admin
             // 查询条件
             var q = new QueryableBuilder<Power>();
 
-            string searchText = ttbSearchMessage.Text.Trim();
+            string searchText = tbxSearchMessage.Text.Trim();
             if (!String.IsNullOrEmpty(searchText))
             {
                 q.AddWhere("(Powers.Name like @SearchText or Powers.Title like @SearchText)");
@@ -93,16 +93,8 @@ namespace FineUI.Pro.AppBox.Dapper.admin
 
         #region Events
 
-        protected void ttbSearchMessage_Trigger2Click(object sender, EventArgs e)
+        protected void tbxSearchMessage_Search(object sender, EventArgs e)
         {
-            ttbSearchMessage.ShowTrigger1 = true;
-            BindGrid();
-        }
-
-        protected void ttbSearchMessage_Trigger1Click(object sender, EventArgs e)
-        {
-            ttbSearchMessage.Text = String.Empty;
-            ttbSearchMessage.ShowTrigger1 = false;
             BindGrid();
         }
 

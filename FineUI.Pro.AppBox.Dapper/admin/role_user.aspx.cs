@@ -108,7 +108,7 @@ namespace FineUI.Pro.AppBox.Dapper.admin
             var q = new QueryableBuilder<User>();
 
 
-            string searchText = ttbSearchMessage.Text.Trim();
+            string searchText = tbxSearchMessage.Text.Trim();
             if (!String.IsNullOrEmpty(searchText))
             {
                 q.AddWhere("(Users.Name like @SearchText or Users.ChineseName like @SearchText)");
@@ -168,16 +168,8 @@ namespace FineUI.Pro.AppBox.Dapper.admin
 
         #region Grid2 Events
 
-        protected void ttbSearchMessage_Trigger2Click(object sender, EventArgs e)
+        protected void tbxSearchMessage_Search(object sender, EventArgs e)
         {
-            ttbSearchMessage.ShowTrigger1 = true;
-            BindGrid2();
-        }
-
-        protected void ttbSearchMessage_Trigger1Click(object sender, EventArgs e)
-        {
-            ttbSearchMessage.Text = String.Empty;
-            ttbSearchMessage.ShowTrigger1 = false;
             BindGrid2();
         }
 

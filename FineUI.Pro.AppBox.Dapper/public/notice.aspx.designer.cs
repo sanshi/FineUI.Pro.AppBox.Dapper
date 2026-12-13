@@ -60,13 +60,13 @@ namespace FineUI.Pro.AppBox.Dapper.Public
         protected global::FineUI.Pro.FormRow FormRow1;
 
         /// <summary>
-        /// ttbSearchTitle 控件。
+        /// tbxSearchTitle 控件。
         /// </summary>
         /// <remarks>
         /// 自动生成的字段。
         /// 若要进行修改，请将字段声明从设计器文件移到代码隐藏文件。
         /// </remarks>
-        protected global::FineUI.Pro.TwinTriggerBox ttbSearchTitle;
+        protected global::FineUI.Pro.TriggerBox tbxSearchTitle;
 
         /// <summary>
         /// labSignedIn 控件。

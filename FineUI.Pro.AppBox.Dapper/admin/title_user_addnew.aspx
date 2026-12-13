@@ -19,10 +19,9 @@
                         <f:Button ID="btnSaveClose" Icon="SystemSaveClose" OnClick="btnSaveClose_Click" runat="server" Text="选择后关闭">
                         </f:Button>
                         <f:ToolbarFill runat="server"></f:ToolbarFill>
-                        <f:TwinTriggerBox ID="ttbSearchMessage" Width="160px" runat="server" ShowLabel="false" EmptyText="在用户名称中搜索" Trigger1Icon="Clear"
-                            Trigger2Icon="Search" ShowTrigger1="false" OnTrigger2Click="ttbSearchMessage_Trigger2Click"
-                            OnTrigger1Click="ttbSearchMessage_Trigger1Click">
-                        </f:TwinTriggerBox>
+                        <f:TriggerBox ID="tbxSearchMessage" Width="160px" runat="server" ShowLabel="false" EmptyText="在用户名称中搜索" TriggerIcon="Search"
+                            AutoShowClearIcon="true" OnTriggerClick="tbxSearchMessage_Search" OnClearIconClick="tbxSearchMessage_Search">
+                        </f:TriggerBox>
                     </Items>
                 </f:Toolbar>
             </Toolbars>

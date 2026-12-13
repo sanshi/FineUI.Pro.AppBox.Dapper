@@ -87,13 +87,13 @@ namespace FineUI.Pro.AppBox.Dapper.admin
         protected global::FineUI.Pro.FormRow FormRow2;
 
         /// <summary>
-        /// ttbSearchMessage control.
+        /// tbxSearchMessage control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::FineUI.Pro.TwinTriggerBox ttbSearchMessage;
+        protected global::FineUI.Pro.TriggerBox tbxSearchMessage;
 
         /// <summary>
         /// Grid2 control.

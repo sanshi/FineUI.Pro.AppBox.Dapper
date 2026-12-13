@@ -14,10 +14,9 @@
                     <Rows>
                         <f:FormRow runat="server">
                             <Items>
-                                <f:TwinTriggerBox ID="ttbSearchMessage" runat="server" ShowLabel="false" EmptyText="在错误信息中搜索" Trigger1Icon="Clear"
-                                    Trigger2Icon="Search" ShowTrigger1="false" OnTrigger2Click="ttbSearchMessage_Trigger2Click"
-                                    OnTrigger1Click="ttbSearchMessage_Trigger1Click">
-                                </f:TwinTriggerBox>
+                                <f:TriggerBox ID="tbxSearchMessage" runat="server" ShowLabel="false" EmptyText="在错误信息中搜索" TriggerIcon="Search"
+                                    AutoShowClearIcon="true" OnTriggerClick="tbxSearchMessage_Search" OnClearIconClick="tbxSearchMessage_Search">
+                                </f:TriggerBox>
                                 <f:DropDownList ID="ddlSearchLevel" runat="server" Label="错误级别" OnSelectedIndexChanged="ddlSearchLevel_SelectedIndexChanged">
                                     <Items>
                                         <f:ListItem Text="全部" Value="ALL" Selected="true" />
@@ -43,8 +42,8 @@
                     </Rows>
                 </f:Form>
                 <f:Grid ID="Grid1" runat="server" BoxFlex="1" ShowBorder="true" ShowBorderShadow="true" ShowHeader="false" EnableCheckBoxSelect="true"
-                    DataKeyNames="ID" DataIDField="ID" AllowSorting="true" OnSort="Grid1_Sort" SortField="LogTime" SortDirection="DESC"
-                    AllowPaging="true" IsDatabasePaging="true" OnPageIndexChange="Grid1_PageIndexChange" OnRowCommand="Grid1_RowCommand">
+                    DataKeyNames="ID" DataIDField="ID" AllowSorting="true" OnSort="Grid1_Sort" SortField="LogTime" SortDirection="DESC" AllowPaging="true"
+                    IsDatabasePaging="true" OnPageIndexChange="Grid1_PageIndexChange" OnRowCommand="Grid1_RowCommand">
                     <Toolbars>
                         <f:Toolbar ID="Toolbar1" runat="server">
                             <Items>

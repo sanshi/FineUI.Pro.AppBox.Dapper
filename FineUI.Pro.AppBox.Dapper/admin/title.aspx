@@ -14,10 +14,9 @@
                     <Rows>
                         <f:FormRow runat="server">
                             <Items>
-                                <f:TwinTriggerBox ID="ttbSearchMessage" runat="server" ShowLabel="false" EmptyText="在职称名称中搜索" Trigger1Icon="Clear"
-                                    Trigger2Icon="Search" ShowTrigger1="false" OnTrigger2Click="ttbSearchMessage_Trigger2Click"
-                                    OnTrigger1Click="ttbSearchMessage_Trigger1Click">
-                                </f:TwinTriggerBox>
+                                <f:TriggerBox ID="tbxSearchMessage" runat="server" ShowLabel="false" EmptyText="在职称名称中搜索" TriggerIcon="Search"
+                                    AutoShowClearIcon="true" OnTriggerClick="tbxSearchMessage_Search" OnClearIconClick="tbxSearchMessage_Search">
+                                </f:TriggerBox>
                                 <f:Label runat="server"></f:Label>
                             </Items>
                         </f:FormRow>
