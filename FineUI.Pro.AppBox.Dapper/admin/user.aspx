@@ -15,7 +15,8 @@
                         <f:FormRow runat="server">
                             <Items>
                                 <f:TriggerBox ID="tbxSearchMessage" runat="server" ShowLabel="false" EmptyText="在用户名称中搜索" TriggerIcon="Search"
-                                    AutoShowClearIcon="true" OnTriggerClick="tbxSearchMessage_Search" OnClearIconClick="tbxSearchMessage_Search">
+                                    AutoShowClearIcon="true" EnableBlurAction="true" OnTriggerClick="tbxSearchMessage_Search"
+                                    OnClearIconClick="tbxSearchMessage_Search">
                                 </f:TriggerBox>
                                 <f:RadioButtonList ID="rblEnableStatus" OnSelectedIndexChanged="rblEnableStatus_SelectedIndexChanged" Label="启用状态"
                                     ColumnNumber="3" runat="server">

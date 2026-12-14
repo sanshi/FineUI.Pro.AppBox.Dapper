@@ -20,7 +20,8 @@
                         </f:Button>
                         <f:ToolbarFill runat="server"></f:ToolbarFill>
                         <f:TriggerBox ID="tbxSearchMessage" Width="160px" runat="server" ShowLabel="false" EmptyText="在用户名称中搜索" TriggerIcon="Search"
-                            AutoShowClearIcon="true" OnTriggerClick="tbxSearchMessage_Search" OnClearIconClick="tbxSearchMessage_Search">
+                            AutoShowClearIcon="true" EnableBlurAction="true" OnTriggerClick="tbxSearchMessage_Search"
+                            OnClearIconClick="tbxSearchMessage_Search">
                         </f:TriggerBox>
                     </Items>
                 </f:Toolbar>

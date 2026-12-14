@@ -15,7 +15,8 @@
                         <f:FormRow runat="server">
                             <Items>
                                 <f:TriggerBox ID="tbxSearchMessage" runat="server" ShowLabel="false" EmptyText="在错误信息中搜索" TriggerIcon="Search"
-                                    AutoShowClearIcon="true" OnTriggerClick="tbxSearchMessage_Search" OnClearIconClick="tbxSearchMessage_Search">
+                                    AutoShowClearIcon="true" EnableBlurAction="true" OnTriggerClick="tbxSearchMessage_Search"
+                                    OnClearIconClick="tbxSearchMessage_Search">
                                 </f:TriggerBox>
                                 <f:DropDownList ID="ddlSearchLevel" runat="server" Label="错误级别" OnSelectedIndexChanged="ddlSearchLevel_SelectedIndexChanged">
                                     <Items>
