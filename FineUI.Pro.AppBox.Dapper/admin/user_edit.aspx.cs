@@ -51,7 +51,7 @@ namespace FineUI.Pro.AppBox.Dapper.admin
 
             if (current.Name == "admin" && GetIdentityName() != "admin")
             {
-                Alert.Show("你无权编辑超级管理员！", String.Empty, ActiveWindow.GetHideReference());
+                Alert.Show("你无权编辑超级管理员！", String.Empty, MessageBoxKind.Error, ActiveWindow.GetHideReference());
                 return;
             }
 

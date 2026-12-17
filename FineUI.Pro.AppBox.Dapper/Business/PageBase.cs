@@ -537,7 +537,7 @@ namespace FineUI.Pro.AppBox.Dapper
 
         protected void CheckPowerFailWithAlert()
         {
-            PageContext.RegisterStartupScript(Alert.GetShowInTopReference(CHECK_POWER_FAIL_ACTION_MESSAGE));
+            Alert.ShowInTop(CHECK_POWER_FAIL_ACTION_MESSAGE, MessageBoxKind.Error);
         }
 
         //protected void CheckPowerWithButton(string powerName, FineUI.Pro.Button btn)
