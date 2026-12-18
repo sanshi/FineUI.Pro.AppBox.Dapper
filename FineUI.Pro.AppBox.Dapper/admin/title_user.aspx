@@ -108,7 +108,7 @@
             var selectedRows = grid.getSelectedRows();
             F.confirm({
                 message: F.rawHtml('确定要从当前职称移除选中的&nbsp;<span class="highlight">{0}</span>&nbsp;项记录吗？', selectedRows.length),
-                messageIcon: 'warning',
+                messageKind: 'warning',
                 target: '_top',
                 ok: function() {
                     F.customEvent('Grid2_DeleteRows', {
