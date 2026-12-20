@@ -501,6 +501,7 @@
     <Content Include="admin\power.aspx" />
     <Content Include="admin\power_edit.aspx" />
     <Content Include="admin\power_new.aspx" />
+    <Content Include="access_denied.aspx" />
     <Content Include="default.aspx" />
     <Content Include="Global.asax" />
     <Content Include="main.aspx" />

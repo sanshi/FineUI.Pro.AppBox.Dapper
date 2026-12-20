@@ -28,7 +28,7 @@ namespace FineUI.Pro.AppBox.Dapper
         private static readonly string SK_ONLINE_UPDATE_TIME = "OnlineUpdateTime";
         //private static readonly string SK_USER_ROLE_ID = "UserRoleId";
 
-        private static readonly string CHECK_POWER_FAIL_PAGE_MESSAGE = "您无权访问此页面！";
+        private static readonly string CHECK_POWER_FAIL_PAGE_MESSAGE = "您已无权访问此页面，请联系管理员。";
         private static readonly string CHECK_POWER_FAIL_ACTION_MESSAGE = "您无权进行此操作！";
 
 
@@ -511,7 +511,24 @@ namespace FineUI.Pro.AppBox.Dapper
 
         protected void CheckPowerFailWithPage()
         {
-            Response.Write(CHECK_POWER_FAIL_PAGE_MESSAGE);
+            Response.ClearContent();
+            Response.TrySkipIisCustomErrors = true;
+            if (Request.HttpMethod == "GET")
+            {
+                Response.Redirect(ResolveUrl("~/access_denied.aspx"), false);
+            }
+            else if (Request.HttpMethod == "POST" && PageContext.IsFineUIAjaxPostBack())
+            {
+                // 在 OnInit 阶段结束请求，页面不会进入正常的脚本渲染流程。
+                Response.ContentType = "text/html";
+                Response.Write(Alert.GetShowInTopReference(CHECK_POWER_FAIL_PAGE_MESSAGE, MessageBoxKind.Warning));
+            }
+            else
+            {
+                Response.StatusCode = 403;
+            }
+
+            // 中止整个页面生命周期，避免继续执行 Page_Load 和控件事件。
             Response.End();
         }
 
