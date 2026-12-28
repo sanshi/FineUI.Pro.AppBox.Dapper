@@ -141,7 +141,7 @@ CREATE TABLE IF NOT EXISTS `onlines` (
   `UserID` int(11) NOT NULL,
   PRIMARY KEY (`ID`),
   UNIQUE KEY `ID` (`ID`),
-  KEY `UserID` (`UserID`),
+  UNIQUE KEY `UX_Onlines_UserID` (`UserID`),
   CONSTRAINT `Online_User` FOREIGN KEY (`UserID`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 

@@ -35,6 +35,8 @@ msbuild FineUI.Pro.AppBox.Dapper.sln /t:Build /p:Configuration=Release
 
 数据库用 Dapper 直接访问 MySQL：先用仓库根目录 `database/MySQL/fineui-pro-appbox.sql` 建库并写入演示数据，连接串在 `Web.config` 的 `connectionStrings:MySQL` 里（对应 `PageBase.cs` 的 `GetDbConnection()`）。默认管理员账号是 `admin`，密码 `admin`。
 
+**升级已有数据库**　首次安装使用上面的建库脚本。已有库不要重新导入演示数据，登录时的插入或更新依赖唯一索引。升级前备份数据库并停止所有应用实例，在原库执行 [database/MySQL/upgrade-online-user.sql](database/MySQL/upgrade-online-user.sql)，成功后再启动新版应用。脚本只清理重复的在线状态，每个用户保留最后活跃的一条，并为 `UserID` 添加唯一约束。脚本可重复执行。
+
 **不需要授权文件**：本仓库引用的是公共 NuGet 包 `FineUI.Pro`（社区版），社区版不做授权校验，克隆下来就能直接跑。
 
 ## 发布历史

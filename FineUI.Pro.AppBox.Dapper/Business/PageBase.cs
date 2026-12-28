@@ -258,33 +258,17 @@ namespace FineUI.Pro.AppBox.Dapper
         protected void RegisterOnlineUser(User user)
         {
             DateTime now = DateTime.Now;
-
-            Online online = DB.QueryFirstOrDefault<Online>("SELECT * FROM Onlines WHERE UserID = @UserID", new { UserID = user.ID });
-
-            // 如果不存在，就创建一条新的记录
-            var isNew = false;
-            if (online == null)
+            // 两个会话同时首次登录时，由 UserID 唯一索引决定插入还是更新。
+            const string sql = @"INSERT INTO onlines (UserID, IPAdddress, LoginTime, UpdateTime)
+                                  VALUES (@UserID, @IP, @Now, @Now)
+                                  ON DUPLICATE KEY UPDATE
+                                      IPAdddress = @IP, LoginTime = @Now, UpdateTime = @Now";
+            DB.Execute(sql, new
             {
-                isNew = true;
-                online = new Online();
-            }
-            online.UserID = user.ID;
-            online.IPAdddress = Request.UserHostAddress;
-            online.LoginTime = now;
-            online.UpdateTime = now;
-
-
-            if (isNew)
-            {
-                ExecuteInsert<Online>(online, "UserID", "IPAdddress", "LoginTime", "UpdateTime");
-                //DB.Execute("INSERT Onlines (UserID, IPAdddress, LoginTime, UpdateTime) VALUES (@UserID, @IPAdddress, @LoginTime, @UpdateTime)", online);
-            }
-            else
-            {
-                ExecuteUpdate<Online>(online, "UserID", "IPAdddress", "LoginTime", "UpdateTime");
-                //DB.Execute("UPDATE Onlines SET IPAdddress = @IPAdddress, LoginTime = @LoginTime, UpdateTime = @UpdateTime WHERE UserID = @UserID", online);
-            }
-
+                UserID = user.ID,
+                IP = Request.UserHostAddress,
+                Now = now
+            });
 
             // 记录本次更新时间
             Session[SK_ONLINE_UPDATE_TIME] = now;
