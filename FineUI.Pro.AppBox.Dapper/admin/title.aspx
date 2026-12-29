@@ -60,8 +60,10 @@
         </f:Window>
     </form>
     <script type="text/javascript">
+        const Window1ClientID = '<%= Window1.ClientID %>';
+
         function onNewClick(event) {
-            F('<%= Window1.ClientID %>').show('<%= ResolveUrl("~/admin/title_new.aspx") %>', '新增职称');
+            F(Window1ClientID).show('<%= ResolveUrl("~/admin/title_new.aspx") %>', '新增职称');
         }
 
     </script>

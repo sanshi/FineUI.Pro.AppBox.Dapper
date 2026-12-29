@@ -48,8 +48,10 @@
         </f:Window>
     </form>
     <script type="text/javascript">
+        const Window1ClientID = '<%= Window1.ClientID %>';
+
         function onNewClick(event) {
-            F('<%= Window1.ClientID %>').show('<%= ResolveUrl("~/admin/menu_new.aspx") %>', '新增菜单');
+            F(Window1ClientID).show('<%= ResolveUrl("~/admin/menu_new.aspx") %>', '新增菜单');
         }
 
     </script>

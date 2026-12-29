@@ -68,24 +68,14 @@
                             <div id="header" class="f-widget-header f-mainheader">
                                 <div class="header-left">
                                     <f:Button runat="server" ID="btnCollapseSidebar" CssClass="icononlyaction" ToolTip="折叠/展开侧边栏" IconAlign="Top"
-                                        IconFont="_Fold" EnableDefaultState="false" EnableDefaultCorner="false" TabIndex="-1">
-                                        <Listeners>
-                                            <f:Listener Event="click" Handler="onFoldClick" />
-                                        </Listeners>
+                                        IconFont="_Fold" EnableDefaultState="false" EnableDefaultCorner="false" TabIndex="-1" ClickHandler="onFoldClick">
                                     </f:Button>
                                 </div>
                                 <div class="header-right">
                                     <f:Button CssClass="icontopaction" Text="下载源码" IconAlign="Top" IconFont="_Download" EnableDefaultState="false"
-                                        EnableDefaultCorner="false" runat="server">
-                                        <Listeners>
-                                            <f:Listener Event="click" Handler="onDownloadClick"></f:Listener>
-                                        </Listeners>
-                                    </f:Button>
+                                        EnableDefaultCorner="false" runat="server" ClickHandler="onDownloadClick"></f:Button>
                                     <f:Button CssClass="icontopaction" ID="btnThemeSelect" Text="主题仓库" IconAlign="Top" IconFont="_Skin"
-                                        EnableDefaultState="false" EnableDefaultCorner="false" TabIndex="-1" runat="server">
-                                        <Listeners>
-                                            <f:Listener Event="click" Handler="onThemeSelectClick" />
-                                        </Listeners>
+                                        EnableDefaultState="false" EnableDefaultCorner="false" TabIndex="-1" runat="server" ClickHandler="onThemeSelectClick">
                                     </f:Button>
                                     <f:Button runat="server" ID="btnUserName" CssClass="userpicaction" Text="三生石上" IconUrl="~/res/images/my-face-80.jpg"
                                         IconAlign="Left" EnableDefaultState="false" EnableDefaultCorner="false">
@@ -108,16 +98,10 @@
                                 </f:Tab>
                             </Tabs>
                             <Tools>
-                                <f:Tool runat="server" IconFont="_Refresh" CssClass="tabtool" ToolTip="刷新本页" ID="toolRefresh">
-                                    <Listeners>
-                                        <f:Listener Event="click" Handler="onToolRefreshClick" />
-                                    </Listeners>
+                                <f:Tool runat="server" IconFont="_Refresh" CssClass="tabtool" ToolTip="刷新本页" ID="toolRefresh" ClickHandler="onToolRefreshClick">
                                 </f:Tool>
-                                <f:Tool runat="server" IconFont="_Maximize" CssClass="tabtool" ToolTip="最大化" ID="toolMaximize">
-                                    <Listeners>
-                                        <f:Listener Event="click" Handler="onToolMaximizeClick" />
-                                    </Listeners>
-                                </f:Tool>
+                                <f:Tool runat="server" IconFont="_Maximize" CssClass="tabtool" ToolTip="最大化" ID="toolMaximize"
+                                    ClickHandler="onToolMaximizeClick"></f:Tool>
                             </Tools>
                         </f:TabStrip>
                     </Items>

@@ -103,6 +103,7 @@
     </form>
     <script type="text/javascript">
         var Grid1ClientID = '<%= Grid1.ClientID %>';
+        const Window1ClientID = '<%= Window1.ClientID %>';
 
         function getSelectedUserRows() {
             var grid = F(Grid1ClientID);
@@ -162,7 +163,7 @@
         }
 
         function onNewClick(event) {
-            F('<%= Window1.ClientID %>').show('<%= ResolveUrl("~/admin/user_new.aspx") %>', '新增用户');
+            F(Window1ClientID).show('<%= ResolveUrl("~/admin/user_new.aspx") %>', '新增用户');
         }
 
     </script>
